@@ -1,6 +1,6 @@
 # User Authentication
 ## Sign Up
-* As a new user, I want to be able to sign up for an account so that I can create reviews for places.
+* As a new user, I want to be able to sign up for an account so that I can create reviews for workshops.
 
 * When logged out, I should see a "Get started" button next to the "Log in" button.
 * Upon clicking the Get started button, I should be directed to a form to sign up.
@@ -26,7 +26,7 @@ As a logged-in user, I want the ability to log out of my account to ensure the s
 * User profile in the navigation bar should have a dropdown menu containing full name, email, and a log out button
 * After logging out, I should be redirected back to the home page
 
-# Places
+# Workshops
 ## Google Places API Search
 As a logged-in user, I should be able to search for nearby establishments using the Google Places API
 
