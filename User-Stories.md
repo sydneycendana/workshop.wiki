@@ -1,3 +1,4 @@
+# User Authentication
 ## Sign Up:
 * As a new user, I want to be able to sign up for an account so that I can create reviews for places.
 
