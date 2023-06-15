@@ -1,1 +1,1 @@
-<img width="951" alt="Screenshot 2023-06-15 at 11 20 18 AM" src="https://github.com/sydneycendana/workshop/assets/103895652/56890eaa-e8c1-48ff-a43a-89717cb2174e">
+<img width="1024" alt="Screenshot 2023-06-15 at 3 04 41 PM" src="https://github.com/sydneycendana/workshop/assets/103895652/5be8bf1b-71dc-4c7d-b730-e44f86ff4199">
