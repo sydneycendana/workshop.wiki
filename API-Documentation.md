@@ -384,6 +384,112 @@ Authenticate and log in a user.
 
 * Request
 
+  * Method: POST
+  * URL: /api/workshops/
+  * Headers:
+    * Content-Type: application/json
+  * Request Body:
+```json
+{
+  "workshop": {
+    "google_id": "workshop123",
+    "name": "Example Workshop",
+    "lat": 40.7128,
+    "lng": -74.0060,
+    "formatted_address": "123 Example St, New York, NY",
+    "phone_number": "555-1234"
+  },
+  "review": {
+    "user_id": 123,
+    "description": "Great workshop! Highly recommend.",
+    "wifi": 4.5,
+    "pet_friendliness": 3.0,
+    "noise_level": 2.5
+  },
+  "review_images": [
+    {
+      "url": "https://example.com/image1.jpg"
+    },
+    {
+      "url": "https://example.com/image2.jpg"
+    }
+  ]
+}
+```
+
+* Successful Response:
+
+  * Status Code: 201
+  * Headers:
+    * Content-Type: application/json
+  * Response Body:
+
+```json
+{
+  "workshop": {
+    "id": 1,
+    "google_id": "workshop123",
+    "name": "Example Workshop",
+    "lat": 40.7128,
+    "lng": -74.0060,
+    "formatted_address": "123 Example St, New York, NY",
+    "phone_number": "555-1234"
+  },
+  "review": {
+    "id": 1,
+    "place_id": 1,
+    "user_id": 123,
+    "description": "Great workshop! Highly recommend.",
+    "wifi": 4.5,
+    "pet_friendliness": 3.0,
+    "noise_level": 2.5
+  },
+  "review_images": [
+    {
+      "id": 1,
+      "url": "https://example.com/image1.jpg"
+    },
+    {
+      "id": 2,
+      "url": "https://example.com/image2.jpg"
+    }
+  ]
+}
+```
+
+* Error Response: Body validation error
+
+  * Status Code: 400
+  * Headers:
+    * Content-Type: application/json
+  * Response Body:
+```json
+{
+  "message": "Validation Error",
+  "statusCode": 400,
+  "errors": {
+    "google_id": ["This field is required."],
+    "name": ["This field is required."],
+    "lat": ["This field is required."],
+    "lng": ["This field is required."],
+    "formatted_address": ["This field is required."],
+    "phone_number": ["This field is required."]
+  },
+  "review_errors": {
+    "user_id": ["This field is required."],
+    "wifi": ["This field is required."],
+    "pet_friendliness": ["This field is required."],
+    "noise_level": ["This field is required."]
+  }
+}
+```
+## Get featured workshops for home page
+
+* Require Authentication: Yes
+* Require Authorization: No
+
+* Request
+
   * Method: GET
   * URL: /api/featured-workshops/
 
