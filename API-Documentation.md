@@ -212,7 +212,7 @@ Authenticate and log in a user.
 
 * Successful Response:
 
-  * Status Code: "OK"
+  * Status Code: 200
   * Headers:
     * Content-Type: application/json
   * Response Body:
@@ -323,13 +323,56 @@ Authenticate and log in a user.
 
 * Error Response: Places not found
 
-  * Status Code: "ZERO_RESULTS"
+  * Status Code: 404
   * Headers:
     * Content-Type: application/json
   * Response Body:
     ```json
     {
     "message": "No places found",
-    "statusCode": "ZERO_RESULTS"
+    "statusCode": 404
     }
     ```
+
+## Places Details API
+### Search for a place
+
+* Require Authentication: Yes
+* Require Authorization: No
+
+* Request
+
+  * Method: GET
+  * URL: /api/place-details/
+
+* Successful Response:
+
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Response Body:
+
+```json
+{
+  "place_id": "ChIJD7fiBh9u5kcRYJSMaMOCCwQ",
+  "name": "Eiffel Tower",
+  "formatted_address": "Champ de Mars, 5 Avenue Anatole France, 75007 Paris, France",
+  "formatted_phone_number": "+33 892 70 12 39",
+  "latitude": 48.85837009999999,
+  "longitude": 2.2944813
+}
+```
+
+* Error Response: Place not found
+
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Response Body:
+    ```json
+    {
+    "message": "Place details not found",
+    "statusCode": 404
+    }
+    ```
+
