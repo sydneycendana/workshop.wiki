@@ -335,7 +335,7 @@ Authenticate and log in a user.
     ```
 
 ## Places Details API
-### Search for a place
+### Get a place's details
 
 * Require Authentication: Yes
 * Require Authorization: No
@@ -375,4 +375,9 @@ Authenticate and log in a user.
     "statusCode": 404
     }
     ```
+
+# Workshops
+# Reviews
+# Review Images
+# Votes
 
