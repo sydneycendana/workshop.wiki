@@ -377,6 +377,139 @@ Authenticate and log in a user.
     ```
 
 # Workshops
+## Get featured workshops for home page
+
+* Require Authentication: Yes
+* Require Authorization: No
+
+* Request
+
+  * Method: GET
+  * URL: /api/featured-workshops/
+
+* Successful Response:
+
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Response Body:
+
+```json
+{
+  "featuredSpots": [
+    {
+      "id": 1,
+      "googleId": "ChIJD7fiBh9u5kcRYJSMaMOCCwQ",
+      "name": "Paris, France",
+      "formattedAddress": "Paris, France",
+      "previewImage": "https://example.com/images/preview1.jpg",
+      "avgWifiReview": 4.2,
+      "avgPetFriendlinessReview": 3.8,
+      "avgNoiseLevelReview": 4.5
+    },
+    {
+      "id": 2,
+      "googleId": "ChIJmysnFgZYSoYRSfPTL2YJuck",
+      "name": "Paris, TX, USA",
+      "formattedAddress": "Paris, TX, USA",
+      "previewImage": "https://example.com/images/preview2.jpg",
+      "avgWifiReview": 3.9,
+      "avgPetFriendlinessReview": 4.1,
+      "avgNoiseLevelReview": 3.6
+    },
+    {
+      "id": 3,
+      "googleId": "ChIJ4zHP-Sije4gRBDEsVxunOWg",
+      "name": "Paris, TN, USA",
+      "formattedAddress": "Paris, TN, USA",
+      "previewImage": "https://example.com/images/preview3.jpg",
+      "avgWifiReview": 4.5,
+      "avgPetFriendlinessReview": 3.7,
+      "avgNoiseLevelReview": 4.2
+    }
+  ]
+}
+```
+
+* Error Response: Featured spots not found
+
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Response Body:
+    ```json
+    {
+    "message": "Featured spots not found",
+    "statusCode": 404
+    }
+    ```
+
+## Get workshop by id
+
+* Require Authentication: Yes
+* Require Authorization: No
+
+* Request
+
+  * Method: GET
+  * URL: /api/workshops/:id
+
+* Successful Response:
+
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Response Body:
+
+```json
+{
+  "featuredSpots": [
+    {
+      "id": 1,
+      "googleId": "ChIJD7fiBh9u5kcRYJSMaMOCCwQ",
+      "name": "Paris, France",
+      "formattedAddress": "Paris, France",
+      "previewImage": "https://example.com/images/preview1.jpg",
+      "avgWifiReview": 4.2,
+      "avgPetFriendlinessReview": 3.8,
+      "avgNoiseLevelReview": 4.5
+    },
+    {
+      "id": 2,
+      "googleId": "ChIJmysnFgZYSoYRSfPTL2YJuck",
+      "name": "Paris, TX, USA",
+      "formattedAddress": "Paris, TX, USA",
+      "previewImage": "https://example.com/images/preview2.jpg",
+      "avgWifiReview": 3.9,
+      "avgPetFriendlinessReview": 4.1,
+      "avgNoiseLevelReview": 3.6
+    },
+    {
+      "id": 3,
+      "googleId": "ChIJ4zHP-Sije4gRBDEsVxunOWg",
+      "name": "Paris, TN, USA",
+      "formattedAddress": "Paris, TN, USA",
+      "previewImage": "https://example.com/images/preview3.jpg",
+      "avgWifiReview": 4.5,
+      "avgPetFriendlinessReview": 3.7,
+      "avgNoiseLevelReview": 4.2
+    }
+  ]
+}
+```
+
+* Error Response: Featured spots not found
+
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Response Body:
+    ```json
+    {
+    "message": "Featured spots not found",
+    "statusCode": 404
+    }
+    ```
 # Reviews
 # Review Images
 # Votes
