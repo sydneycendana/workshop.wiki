@@ -1,4 +1,4 @@
-##  User Authentication and Authorization
+#  User Authentication and Authorization
 ### All endpoints that require authentication
 
 All endpoints that require a current user to be logged in.
@@ -195,5 +195,141 @@ Authenticate and log in a user.
         "email : Email is required.",
         "password : Password is required."
     ]
+    }
+    ```
+
+#  Google Places API
+## Autocomplete
+### Search for a place
+
+* Require Authentication: Yes
+* Require Authorization: No
+
+* Request
+
+  * Method: GET
+  * URL: /api/autocomplete/
+
+* Successful Response:
+
+  * Status Code: "OK"
+  * Headers:
+    * Content-Type: application/json
+  * Response Body:
+
+```json
+{
+  "predictions":
+    [
+      {
+        "description": "Paris, France",
+        "matched_substrings": [{ "length": 5, "offset": 0 }],
+        "place_id": "ChIJD7fiBh9u5kcRYJSMaMOCCwQ",
+        "reference": "ChIJD7fiBh9u5kcRYJSMaMOCCwQ",
+        "structured_formatting":
+          {
+            "main_text": "Paris",
+            "main_text_matched_substrings": [{ "length": 5, "offset": 0 }],
+            "secondary_text": "France",
+          },
+        "terms":
+          [
+            { "offset": 0, "value": "Paris" },
+            { "offset": 7, "value": "France" },
+          ],
+        "types": ["locality", "political", "geocode"],
+      },
+      {
+        "description": "Paris, TX, USA",
+        "matched_substrings": [{ "length": 5, "offset": 0 }],
+        "place_id": "ChIJmysnFgZYSoYRSfPTL2YJuck",
+        "reference": "ChIJmysnFgZYSoYRSfPTL2YJuck",
+        "structured_formatting":
+          {
+            "main_text": "Paris",
+            "main_text_matched_substrings": [{ "length": 5, "offset": 0 }],
+            "secondary_text": "TX, USA",
+          },
+        "terms":
+          [
+            { "offset": 0, "value": "Paris" },
+            { "offset": 7, "value": "TX" },
+            { "offset": 11, "value": "USA" },
+          ],
+        "types": ["locality", "political", "geocode"],
+      },
+      {
+        "description": "Paris, TN, USA",
+        "matched_substrings": [{ "length": 5, "offset": 0 }],
+        "place_id": "ChIJ4zHP-Sije4gRBDEsVxunOWg",
+        "reference": "ChIJ4zHP-Sije4gRBDEsVxunOWg",
+        "structured_formatting":
+          {
+            "main_text": "Paris",
+            "main_text_matched_substrings": [{ "length": 5, "offset": 0 }],
+            "secondary_text": "TN, USA",
+          },
+        "terms":
+          [
+            { "offset": 0, "value": "Paris" },
+            { "offset": 7, "value": "TN" },
+            { "offset": 11, "value": "USA" },
+          ],
+        "types": ["locality", "political", "geocode"],
+      },
+      {
+        "description": "Paris, Brant, ON, Canada",
+        "matched_substrings": [{ "length": 5, "offset": 0 }],
+        "place_id": "ChIJsamfQbVtLIgR-X18G75Hyi0",
+        "reference": "ChIJsamfQbVtLIgR-X18G75Hyi0",
+        "structured_formatting":
+          {
+            "main_text": "Paris",
+            "main_text_matched_substrings": [{ "length": 5, "offset": 0 }],
+            "secondary_text": "Brant, ON, Canada",
+          },
+        "terms":
+          [
+            { "offset": 0, "value": "Paris" },
+            { "offset": 7, "value": "Brant" },
+            { "offset": 14, "value": "ON" },
+            { "offset": 18, "value": "Canada" },
+          ],
+        "types": ["neighborhood", "political", "geocode"],
+      },
+      {
+        "description": "Paris, KY, USA",
+        "matched_substrings": [{ "length": 5, "offset": 0 }],
+        "place_id": "ChIJsU7_xMfKQ4gReI89RJn0-RQ",
+        "reference": "ChIJsU7_xMfKQ4gReI89RJn0-RQ",
+        "structured_formatting":
+          {
+            "main_text": "Paris",
+            "main_text_matched_substrings": [{ "length": 5, "offset": 0 }],
+            "secondary_text": "KY, USA",
+          },
+        "terms":
+          [
+            { "offset": 0, "value": "Paris" },
+            { "offset": 7, "value": "KY" },
+            { "offset": 11, "value": "USA" },
+          ],
+        "types": ["locality", "political", "geocode"],
+      },
+    ],
+  "status": "OK",
+}
+```
+
+* Error Response: Places not found
+
+  * Status Code: "ZERO_RESULTS"
+  * Headers:
+    * Content-Type: application/json
+  * Response Body:
+    ```json
+    {
+    "message": "No places found",
+    "statusCode": "ZERO_RESULTS"
     }
     ```
