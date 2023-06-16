@@ -26,21 +26,35 @@ As a logged-in user, I want the ability to log out of my account to ensure the s
 * User profile in the navigation bar should have a dropdown menu containing full name, email, and a log out button
 * After logging out, I should be redirected back to the home page
 
-# Workshops
-## Google Places API Search
-As a logged-in user, I should be able to search for nearby establishments using the Google Places API
+# Google Places API
+## Google Place Autocomplete API Search
+As a logged-in user, I should be able to search for nearby establishments using the Google Place Autocomplete API
 
 * There should be a search bar in the navigation bar for logged in users
-* I should be able to search for a place by name and return results
-* All returned places should display their name and formatted address
-* Places that are already added as a workshop should display in search results with their average review rating
-* Places that are not added as workshops yet should have a "+" button indicating that I can create a workshop with this record
+* I should be able to search for a place by name and the search bar should try to autocomplete my input
+* All returned places should display their name
+* If I found the place I am looking for, I can click into it to retrieve more details
 
+## Google Place Details API Search
+After searching for a place using Google's Autocomplete API, I can select one of the search results
+
+* When selected, if the place is already an added workshop, I should be redirected to the specific workshop details page
+* If the place is not yet a workshop, a modal should open with more information
+* The displayed information should include the name, formatted address, and phone number
+## Google Place Autocomplete API Search
+As a logged-in user, I should be able to search for nearby establishments using the Google Place Autocomplete API
+
+* There should be a search bar in the navigation bar for logged in users
+* I should be able to search for a place by name and the search bar should try to autocomplete my inpiut
+* All returned places should display their name
+* There should be a "+" button in the modal indicating that I can add add it as a workshop
+
+# Workshops
 ## Workshop Search
 Any user can search for workshops closest to them
 
-* On the home page, there will be a prompt 'Find workshops near me' with an input to put in an address, town, or zip code
-* This search functionality will use the Google Geocoding API
+* On the home page, there will be a prompt 'Find workshops near me' with an input to put in a town, city, or postal code
+* This search functionality will use the Google Place Autocomplete API
 * The returned results will show workshops within a 25 mile radius of the address input
 * The returned results will be ordered by nearest
 
