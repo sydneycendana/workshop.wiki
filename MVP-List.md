@@ -11,12 +11,12 @@
 
 ## Review Images
 * Users can add images to reviews
-* Users can update the images they added to reviews
 * Users can see images other people left for places
 * Users can delete images they post
 
 ## Votes
 * Users can like and dislike people's reviews
+* Users can see the number of votes on people's reviews
 * Users can edit their votes
 * Users can delete their votes
 
