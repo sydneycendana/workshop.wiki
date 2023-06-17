@@ -441,7 +441,7 @@ Authenticate and log in a user.
   },
   "review": {
     "id": 1,
-    "place_id": 1,
+    "workshop_id": 1,
     "user_id": 123,
     "description": "Great workshop! Highly recommend.",
     "wifi": 4.5,
@@ -768,6 +768,25 @@ Authenticate and log in a user.
 ```
 
 # Reviews
+## Add a review to workshop
+* Require authentication: Yes
+* Require authorization: Yes
+
+* Request
+
+  * Method: POST
+  * URL: /api/workshops/:id/reviews
+
+* Successful Response:
+
+  * Status Code: 201
+  * Headers:
+    * Content-Type: application/json
+  * Response Body:
+```json
+```
+
+
 # Review Images
 # Votes
 
