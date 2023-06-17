@@ -549,15 +549,15 @@ Authenticate and log in a user.
     "statusCode": 404
     }
     ```
-## Get featured workshops for home page
+## Get workshops that current user has left reviews for 
 
 * Require Authentication: Yes
-* Require Authorization: No
+* Require Authorization: Yes
 
 * Request
 
   * Method: GET
-  * URL: /api/featured-workshops/
+  * URL: /api/workshops/current
 
 * Successful Response:
 
@@ -636,42 +636,59 @@ Authenticate and log in a user.
 
 ```json
 {
-  "featuredSpots": [
+  "workshop": {
+    "id": 1,
+    "google_id": "workshop123",
+    "name": "Example Workshop",
+    "lat": 40.7128,
+    "lng": -74.0060,
+    "formatted_address": "123 Example St, New York, NY",
+    "phone_number": "555-1234"
+  },
+  "reviews": [
     {
       "id": 1,
-      "googleId": "ChIJD7fiBh9u5kcRYJSMaMOCCwQ",
-      "name": "Paris, France",
-      "formattedAddress": "Paris, France",
-      "previewImage": "https://example.com/images/preview1.jpg",
-      "avgWifiReview": 4.2,
-      "avgPetFriendlinessReview": 3.8,
-      "avgNoiseLevelReview": 4.5
+      "place_id": 1,
+      "user_id": 123,
+      "description": "Great workshop! Highly recommend.",
+      "wifi": 4.5,
+      "pet_friendliness": 3.0,
+      "noise_level": 2.5,
+      "review_images": [
+        {
+          "id": 1,
+          "url": "https://example.com/image1.jpg"
+        },
+        {
+          "id": 2,
+          "url": "https://example.com/image2.jpg"
+        }
+      ]
     },
     {
       "id": 2,
-      "googleId": "ChIJmysnFgZYSoYRSfPTL2YJuck",
-      "name": "Paris, TX, USA",
-      "formattedAddress": "Paris, TX, USA",
-      "previewImage": "https://example.com/images/preview2.jpg",
-      "avgWifiReview": 3.9,
-      "avgPetFriendlinessReview": 4.1,
-      "avgNoiseLevelReview": 3.6
-    },
-    {
-      "id": 3,
-      "googleId": "ChIJ4zHP-Sije4gRBDEsVxunOWg",
-      "name": "Paris, TN, USA",
-      "formattedAddress": "Paris, TN, USA",
-      "previewImage": "https://example.com/images/preview3.jpg",
-      "avgWifiReview": 4.5,
-      "avgPetFriendlinessReview": 3.7,
-      "avgNoiseLevelReview": 4.2
+      "place_id": 1,
+      "user_id": 456,
+      "description": "Awesome experience! Will come back again.",
+      "wifi": 5.0,
+      "pet_friendliness": 4.0,
+      "noise_level": 3.5,
+      "review_images": [
+        {
+          "id": 3,
+          "url": "https://example.com/image3.jpg"
+        },
+        {
+          "id": 4,
+          "url": "https://example.com/image4.jpg"
+        }
+      ]
     }
   ]
 }
 ```
 
-* Error Response: Featured spots not found
+* Error Response: Workshop not found
 
   * Status Code: 404
   * Headers:
@@ -679,7 +696,7 @@ Authenticate and log in a user.
   * Response Body:
     ```json
     {
-    "message": "Featured spots not found",
+    "message": "Workshop not found",
     "statusCode": 404
     }
     ```
