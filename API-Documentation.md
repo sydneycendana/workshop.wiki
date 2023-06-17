@@ -451,10 +451,12 @@ Authenticate and log in a user.
   "review_images": [
     {
       "id": 1,
+      "review_id": 1,
       "url": "https://example.com/image1.jpg"
     },
     {
       "id": 2,
+      "review_id": 1
       "url": "https://example.com/image2.jpg"
     }
   ]
@@ -664,10 +666,12 @@ Authenticate and log in a user.
       "review_images": [
         {
           "id": 1,
+          "review_id": 1,
           "url": "https://example.com/image1.jpg"
         },
         {
           "id": 2,
+          "review_id": 1,
           "url": "https://example.com/image2.jpg"
         }
       ]
@@ -776,15 +780,87 @@ Authenticate and log in a user.
 
   * Method: POST
   * URL: /api/workshops/:id/reviews
+  * Request Body:
+
+```json
+{
+  "description": "Great workshop! Highly recommend.",
+  "wifi": 4.5,
+  "pet_friendliness": 3.0,
+  "noise_level": 2.5,
+  "review_images": [
+    {
+      "id": 1,
+      "url": "https://example.com/image1.jpg"
+    },
+    {
+      "id": 2,
+      "url": "https://example.com/image2.jpg"
+    }
+  ]
+}
+
+```
 
 * Successful Response:
 
   * Status Code: 201
   * Headers:
     * Content-Type: application/json
-  * Response Body:
+
 ```json
+    review: {
+      "id": 1,
+      "place_id": 1,
+      "user_id": 123,
+      "description": "Great workshop! Highly recommend.",
+      "wifi": 4.5,
+      "pet_friendliness": 3.0,
+      "noise_level": 2.5,
+      "review_images": [
+        {
+          "id": 1,
+          "review_id": 1,
+          "url": "https://example.com/image1.jpg"
+        },
+        {
+          "id": 2,
+          "review_id": 1,
+          "url": "https://example.com/image2.jpg"
+        }
+      ]
+    },
 ```
+
+* Error Response: Place not found
+
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Response Body:
+    ```json
+    {
+    "message": "Workshop not found",
+    "statusCode": 404
+    }
+    ```
+
+* Error Response: Body validation errors
+
+  * Status Code: 400
+  * Headers:
+    * Content-Type: application/json
+  * Response Body:
+
+    ```json
+    {
+    "errors": {
+        "wifi": "Wifi rating is required",
+        "pet_friendliness": "Pet friendliness rating is required",
+        "noise_level": "Noise level rating is required"
+    }
+    }
+    ```
 
 
 # Review Images
