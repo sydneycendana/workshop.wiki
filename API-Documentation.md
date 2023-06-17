@@ -788,16 +788,6 @@ Authenticate and log in a user.
   "wifi": 4.5,
   "pet_friendliness": 3.0,
   "noise_level": 2.5,
-  "review_images": [
-    {
-      "id": 1,
-      "url": "https://example.com/image1.jpg"
-    },
-    {
-      "id": 2,
-      "url": "https://example.com/image2.jpg"
-    }
-  ]
 }
 
 ```
@@ -811,28 +801,18 @@ Authenticate and log in a user.
 ```json
     review: {
       "id": 1,
-      "place_id": 1,
+      "workshop_id": 1,
       "user_id": 123,
       "description": "Great workshop! Highly recommend.",
       "wifi": 4.5,
       "pet_friendliness": 3.0,
       "noise_level": 2.5,
-      "review_images": [
-        {
-          "id": 1,
-          "review_id": 1,
-          "url": "https://example.com/image1.jpg"
-        },
-        {
-          "id": 2,
-          "review_id": 1,
-          "url": "https://example.com/image2.jpg"
-        }
-      ]
+      "created_at": "2023-06-17T10:00:00Z",
+      "updated_at": "2023-06-17T10:30:00Z"
     },
 ```
 
-* Error Response: Place not found
+* Error Response: Workshop not found
 
   * Status Code: 404
   * Headers:
@@ -862,7 +842,201 @@ Authenticate and log in a user.
     }
     ```
 
+## Edit a review
+
+*  Require Authentication: Yes
+*  Require Authorization: Yes
+
+  *  Method: PUT
+  *  URL: /api/reviews/:reviewId
+  *  Headers:
+    *  Content-Type: application/json
+  * Request Body:
+
+```json
+{
+  "description": "Great workshop! Highly recommend.",
+  "wifi": 4.5,
+  "pet_friendliness": 3.0,
+  "noise_level": 2.5,
+}
+
+```
+
+*  Successful Response
+
+    *  Status Code: 200
+    *  Headers:
+    *  Content-Type: application/json
+    *  Body:
+
+```json
+    review: {
+      "id": 1,
+      "workshop_id": 1,
+      "user_id": 123,
+      "description": "Great workshop! Highly recommend.",
+      "wifi": 4.5,
+      "pet_friendliness": 3.0,
+      "noise_level": 2.5,
+      "created_at": "2023-06-17T10:00:00Z",
+      "updated_at": "2023-06-17T10:30:00Z"
+    },
+```
+
+*  Error response: Couldn't find a Review with the specified id
+
+  *  Status Code: 404
+  *  Headers:
+    *  Content-Type: application/json
+  *  Body:
+
+    ```json
+    {
+      "message": "Review couldn't be found",
+      "statusCode": 404
+    }
+    ```
+
+## Delete a review
+
+*  Require Authentication: Yes
+*  Require Authorization: Yes
+*  Request
+
+  *  Method: DELETE
+  *  URL: /api/reviews/:reviewId
+  *  Headers:
+    *  Content-Type: application/json
+
+*  Successful Response
+
+    *  Status Code: 200
+    *  Headers:
+    *  Content-Type: application/json
+    *  Body:
+
+    ```json
+    {
+      "message": "Successfully deleted",
+      "statusCode": 200
+    }
+    ```
+
+*  Error response: Couldn't find a Review with the specified id
+
+  *  Status Code: 404
+  *  Headers:
+    *  Content-Type: application/json
+  *  Body:
+
+    ```json
+    {
+      "message": "Review couldn't be found",
+      "statusCode": 404
+    }
+    ```
 
 # Review Images
+## Add an Image to a Review based on the Review's id
+
+*  Require Authentication: Yes
+*  Require Authorization: Yes
+*  Request
+
+  *  Method: POST
+  *  URL: /api/reviews/:reviewId/images
+  *  Headers:
+    *  Content-Type: application/json
+  *  Body:
+
+    ```json
+    {
+      "url": "image url"
+    }
+    ```
+
+*  Successful Response
+
+    *  Status Code: 200
+    *  Headers:
+    *  Content-Type: application/json
+    *  Body:
+
+    ```json
+    {
+      "id": 1,
+      "url": "image url"
+    }
+    ```
+
+*  Error response: Couldn't find a Review with the specified id
+
+  *  Status Code: 404
+  *  Headers:
+    *  Content-Type: application/json
+  *  Body:
+
+    ```json
+    {
+      "message": "Review couldn't be found",
+      "statusCode": 404
+    }
+    ```
+
+*  Error response: Cannot add any more images because there is a maximum of 3
+  images per resource
+
+  *  Status Code: 403
+  *  Headers:
+    *  Content-Type: application/json
+  *  Body:
+
+    ```json
+    {
+      "message": "Maximum number of images for this resource was reached",
+      "statusCode": 403
+    }
+    ```
+
+## Delete a review image
+
+*  Require Authentication: Yes
+*  Require Authorization: Yes
+*  Request
+
+  *  Method: DELETE
+  *  URL: /api/images/:imageId
+  *  Headers:
+    *  Content-Type: application/json
+
+*  Successful Response
+
+    *  Status Code: 200
+    *  Headers:
+    *  Content-Type: application/json
+    *  Body:
+
+    ```json
+    {
+      "message": "Successfully deleted",
+      "statusCode": 200
+    }
+    ```
+
+*  Error response: Couldn't find an image with the specified id
+
+  *  Status Code: 404
+  *  Headers:
+    *  Content-Type: application/json
+  *  Body:
+
+    ```json
+    {
+      "message": "Image couldn't be found",
+      "statusCode": 404
+    }
+    ```
+
 # Votes
 
