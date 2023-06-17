@@ -433,7 +433,11 @@ Authenticate and log in a user.
     "lat": 40.7128,
     "lng": -74.0060,
     "formatted_address": "123 Example St, New York, NY",
-    "phone_number": "555-1234"
+    "phone_number": "555-1234",
+    "preview_image": "https://example.com/image1.jpg"
+    "avgWifiReview": 4.2,
+    "avgPetFriendlinessReview": 3.8,
+    "avgNoiseLevelReview": 4.5
   },
   "review": {
     "id": 1,
@@ -568,7 +572,7 @@ Authenticate and log in a user.
 
 ```json
 {
-  "featuredSpots": [
+  "userWorkshopVisits": [
     {
       "id": 1,
       "googleId": "ChIJD7fiBh9u5kcRYJSMaMOCCwQ",
@@ -603,7 +607,7 @@ Authenticate and log in a user.
 }
 ```
 
-* Error Response: Nearby spots not found
+* Error Response: User's workshop visits not found
 
   * Status Code: 404
   * Headers:
@@ -611,7 +615,7 @@ Authenticate and log in a user.
   * Response Body:
     ```json
     {
-    "message": "Nearby spots not found",
+    "message": "User's workshop visits not found",
     "statusCode": 404
     }
     ```
@@ -644,6 +648,9 @@ Authenticate and log in a user.
     "lng": -74.0060,
     "formatted_address": "123 Example St, New York, NY",
     "phone_number": "555-1234"
+    "avgWifiReview": 3.9,
+    "avgPetFriendlinessReview": 4.1,
+    "avgNoiseLevelReview": 3.6
   },
   "reviews": [
     {
@@ -700,6 +707,66 @@ Authenticate and log in a user.
     "statusCode": 404
     }
     ```
+
+## Get nearby workshops
+* Require Authentication: Yes
+* Require Authorization: No
+
+* Request
+
+   * Method: GET
+   * URL: /api/workshops?address={user_address}
+   * Headers:
+     * Content-Type: application/json
+   * The user_address parameter should be replaced with the user's inputted address.
+
+* Successful Response
+
+   * Status Code: 200
+   * Headers:
+     * Content-Type: application/json
+   * Response Body:
+```json
+{
+  "nearbyWorkshops": [
+    {
+      "id": "1",
+      "name": "Example Hotel 1",
+      "address": "123 Main Street, City 1, State",
+      "distance": 5.2, // Distance in kilometers
+      "preview_image": "https://example.com/images/hotel1.jpg",
+      "avgWifiReview": 3.9,
+      "avgPetFriendlinessReview": 4.1,
+      "avgNoiseLevelReview": 3.6
+    },
+    {
+      "id": "2",
+      "name": "Example Hotel 2",
+      "address": "456 Elm Street, City 2, State",
+      "distance": 7.8, // Distance in kilometers
+      "preview_image": "https://example.com/images/hotel2.jpg",
+      "avgWifiReview": 3.9,
+      "avgPetFriendlinessReview": 4.1,
+      "avgNoiseLevelReview": 3.6
+    }
+  ]
+}
+```
+
+* Error Response: Address not found or invalid
+
+     * Status Code: 404
+     * Headers:
+       * Content-Type: application/json
+     * Response Body:
+```json
+{
+  "message": "Address not found or invalid",
+  "statusCode": 404
+}
+
+```
+
 # Reviews
 # Review Images
 # Votes
