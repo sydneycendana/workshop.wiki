@@ -1,18 +1,18 @@
 ## Workshops
 * Users can create a workshop
 * Users can look at a workshop
-* Only a moderator of the application can delete a workshop
+* Only a moderator can delete a workshop
 
 ## Reviews
-* Users can leave reviews for a place
-* Users can edit a review they left 
+* Users can leave reviews for a workshop
+* Users can edit a review they created 
 * Users can see other people's reviews
-* Users can delete reviews they left
+* Users can delete reviews they created
 
 ## Review Images
 * Users can add images to reviews
-* Users can see images other people left for places
-* Users can delete images they post
+* Users can see other people's review images
+* Users can delete images they created
 
 ## Votes
 * Users can like and dislike people's reviews
