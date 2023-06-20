@@ -674,7 +674,12 @@ Authenticate and log in a user.
           "review_id": 1,
           "url": "https://example.com/image2.jpg"
         }
-      ]
+      ],
+      "user_vote": {
+        "has_voted": true,
+        "vote_type": 1
+      },
+      "total_votes": 7
     },
     {
       "id": 2,
@@ -693,7 +698,12 @@ Authenticate and log in a user.
           "id": 4,
           "url": "https://example.com/image4.jpg"
         }
-      ]
+      ],
+       "user_vote": {
+         "has_voted": true,
+         "vote_type": 1
+       },
+       "total_votes": 7
     }
   ]
 }
