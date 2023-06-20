@@ -1049,4 +1049,152 @@ Authenticate and log in a user.
     ```
 
 # Votes
+## Add a vote to a review
+* Require authentication: Yes
+* Require authorization: Yes
+
+* Request
+
+  * Method: POST
+  * URL: /api/reviews/:review_id/votes
+  * Request Body:
+
+```json
+{
+  "vote_type": 1
+}
+
+```
+
+* Successful Response:
+
+  * Status Code: 201
+  * Headers:
+    * Content-Type: application/json
+
+```json
+    vote: {
+      "vote_type": 1
+    },
+```
+
+* Error Response: Review not found
+
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Response Body:
+    ```json
+    {
+    "message": "Review not found",
+    "statusCode": 404
+    }
+    ```
+
+* Error Response: Body validation errors
+
+  * Status Code: 400
+  * Headers:
+    * Content-Type: application/json
+  * Response Body:
+
+    ```json
+    {
+    "errors": {
+        "vote_type": "Invalid vote_type. Vote type must be either 1 or -1.",
+    }
+    }
+    ```
+
+## Update a vote on a review
+* Require authentication: Yes
+* Require authorization: Yes
+
+* Request
+
+  * Method: PUT
+  * URL: /api/votes/:voteId
+  * Request Body:
+
+```json
+{
+  "vote_type": -1
+}
+
+```
+
+* Successful Response:
+
+  * Status Code: 201
+  * Headers:
+    * Content-Type: application/json
+
+```json
+    vote: {
+      "vote_type": -1
+    },
+```
+
+* Error Response: Vote not found
+
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Response Body:
+    ```json
+    {
+    "message": "Vote not found",
+    "statusCode": 404
+    }
+    ```
+
+* Error Response: Body validation errors
+
+  * Status Code: 400
+  * Headers:
+    * Content-Type: application/json
+  * Response Body:
+
+    ```json
+    {
+    "errors": {
+        "vote_type": "Invalid vote_type. Vote type must be either 1 or -1.",
+    }
+    }
+    ```
+
+## Delete a vote on a review
+* Require authentication: Yes
+* Require authorization: Yes
+
+* Request
+
+  * Method: DELETE
+  * URL: /api/reviews/:review_id/votes/:vote_id
+
+* Successful Response:
+
+  * Status Code: 201
+  * Headers:
+    * Content-Type: application/json
+
+```json
+{
+  "message": "Vote deleted successfully"
+}
+```
+
+* Error Response: Vote not found
+
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Response Body:
+    ```json
+    {
+    "message": "Vote not found",
+    "statusCode": 404
+    }
+    ```
+
 
