@@ -200,7 +200,7 @@ Authenticate and log in a user.
 
 #  Google Places API
 ## Autocomplete
-### Search for a place
+### Search for workshops based on user location
 
 * Require Authentication: Yes
 * Require Authorization: No
@@ -208,7 +208,12 @@ Authenticate and log in a user.
 * Request
 
   * Method: GET
-  * URL: /api/autocomplete/
+  * URL: https://maps.googleapis.com/maps/api/place/autocomplete/json
+  ?input={userInput}
+  &types=geocode
+  &location=34.0522,-118.2437
+  &radius=160934
+  &key=API_KEY
 
 * Successful Response:
 
@@ -219,105 +224,52 @@ Authenticate and log in a user.
 
 ```json
 {
-  "predictions":
-    [
-      {
-        "description": "Paris, France",
-        "matched_substrings": [{ "length": 5, "offset": 0 }],
-        "place_id": "ChIJD7fiBh9u5kcRYJSMaMOCCwQ",
-        "reference": "ChIJD7fiBh9u5kcRYJSMaMOCCwQ",
-        "structured_formatting":
+  "predictions": [
+    {
+      "description": "Hermosa Beach",
+      "place_id": "ChIJI0-4FGWzwoARaD7uSeJYQPw",
+      "types": ["locality", "political", "geocode"],
+      "matched_substrings": [
+        {
+          "length": 7,
+          "offset": 0
+        }
+      ],
+      "structured_formatting": {
+        "main_text": "Hermosa Beach",
+        "main_text_matched_substrings": [
           {
-            "main_text": "Paris",
-            "main_text_matched_substrings": [{ "length": 5, "offset": 0 }],
-            "secondary_text": "France",
-          },
-        "terms":
-          [
-            { "offset": 0, "value": "Paris" },
-            { "offset": 7, "value": "France" },
-          ],
-        "types": ["locality", "political", "geocode"],
-      },
-      {
-        "description": "Paris, TX, USA",
-        "matched_substrings": [{ "length": 5, "offset": 0 }],
-        "place_id": "ChIJmysnFgZYSoYRSfPTL2YJuck",
-        "reference": "ChIJmysnFgZYSoYRSfPTL2YJuck",
-        "structured_formatting":
+            "length": 7,
+            "offset": 0
+          }
+        ],
+        "secondary_text": "California, United States"
+      }
+    },
+    {
+      "description": "Hermosa Beach Pier",
+      "place_id": "ChIJRfN7Y2zwoARASde_U2OzZfY",
+      "types": ["point_of_interest", "establishment"],
+      "matched_substrings": [
+        {
+          "length": 7,
+          "offset": 0
+        }
+      ],
+      "structured_formatting": {
+        "main_text": "Hermosa Beach Pier",
+        "main_text_matched_substrings": [
           {
-            "main_text": "Paris",
-            "main_text_matched_substrings": [{ "length": 5, "offset": 0 }],
-            "secondary_text": "TX, USA",
-          },
-        "terms":
-          [
-            { "offset": 0, "value": "Paris" },
-            { "offset": 7, "value": "TX" },
-            { "offset": 11, "value": "USA" },
-          ],
-        "types": ["locality", "political", "geocode"],
-      },
-      {
-        "description": "Paris, TN, USA",
-        "matched_substrings": [{ "length": 5, "offset": 0 }],
-        "place_id": "ChIJ4zHP-Sije4gRBDEsVxunOWg",
-        "reference": "ChIJ4zHP-Sije4gRBDEsVxunOWg",
-        "structured_formatting":
-          {
-            "main_text": "Paris",
-            "main_text_matched_substrings": [{ "length": 5, "offset": 0 }],
-            "secondary_text": "TN, USA",
-          },
-        "terms":
-          [
-            { "offset": 0, "value": "Paris" },
-            { "offset": 7, "value": "TN" },
-            { "offset": 11, "value": "USA" },
-          ],
-        "types": ["locality", "political", "geocode"],
-      },
-      {
-        "description": "Paris, Brant, ON, Canada",
-        "matched_substrings": [{ "length": 5, "offset": 0 }],
-        "place_id": "ChIJsamfQbVtLIgR-X18G75Hyi0",
-        "reference": "ChIJsamfQbVtLIgR-X18G75Hyi0",
-        "structured_formatting":
-          {
-            "main_text": "Paris",
-            "main_text_matched_substrings": [{ "length": 5, "offset": 0 }],
-            "secondary_text": "Brant, ON, Canada",
-          },
-        "terms":
-          [
-            { "offset": 0, "value": "Paris" },
-            { "offset": 7, "value": "Brant" },
-            { "offset": 14, "value": "ON" },
-            { "offset": 18, "value": "Canada" },
-          ],
-        "types": ["neighborhood", "political", "geocode"],
-      },
-      {
-        "description": "Paris, KY, USA",
-        "matched_substrings": [{ "length": 5, "offset": 0 }],
-        "place_id": "ChIJsU7_xMfKQ4gReI89RJn0-RQ",
-        "reference": "ChIJsU7_xMfKQ4gReI89RJn0-RQ",
-        "structured_formatting":
-          {
-            "main_text": "Paris",
-            "main_text_matched_substrings": [{ "length": 5, "offset": 0 }],
-            "secondary_text": "KY, USA",
-          },
-        "terms":
-          [
-            { "offset": 0, "value": "Paris" },
-            { "offset": 7, "value": "KY" },
-            { "offset": 11, "value": "USA" },
-          ],
-        "types": ["locality", "political", "geocode"],
-      },
-    ],
-  "status": "OK",
+            "length": 7,
+            "offset": 0
+          }
+        ],
+        "secondary_text": "Hermosa Beach, California, United States"
+      }
+    },
+    // Additional predictions...
+  ],
+  "status": "OK"
 }
 ```
 
@@ -330,6 +282,100 @@ Authenticate and log in a user.
     ```json
     {
     "message": "No places found",
+    "statusCode": 404
+    }
+    ```
+
+### Search for places to add as a workshop
+
+* Require Authentication: Yes
+* Require Authorization: Yes
+
+* Request
+
+  * Method: GET
+  * URL: https://maps.googleapis.com/maps/api/place/autocomplete/json
+  ?input=Verve%20Coffee
+  &types=establishment
+  &key=YOUR_API_KEY
+
+* Successful Response:
+
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Response Body:
+
+```json
+{
+  "predictions": [
+    {
+      "description": "Verve Coffee Roasters",
+      "place_id": "ChIJ8ZvR-m7HwoARLVKkgLzrlsM",
+      "types": [
+        "cafe",
+        "food",
+        "point_of_interest",
+        "establishment"
+      ],
+      "matched_substrings": [
+        {
+          "length": 5,
+          "offset": 0
+        }
+      ],
+      "structured_formatting": {
+        "main_text": "Verve Coffee Roasters",
+        "main_text_matched_substrings": [
+          {
+            "length": 5,
+            "offset": 0
+          }
+        ],
+        "secondary_text": "Los Angeles, CA, United States"
+      }
+    },
+    {
+      "description": "Verve Coffee Roasters DTLA",
+      "place_id": "ChIJxT-BOBPHwoARvi-5fWtXdGo",
+      "types": [
+        "cafe",
+        "food",
+        "point_of_interest",
+        "establishment"
+      ],
+      "matched_substrings": [
+        {
+          "length": 5,
+          "offset": 0
+        }
+      ],
+      "structured_formatting": {
+        "main_text": "Verve Coffee Roasters DTLA",
+        "main_text_matched_substrings": [
+          {
+            "length": 5,
+            "offset": 0
+          }
+        ],
+        "secondary_text": "Los Angeles, CA, United States"
+      }
+    },
+    // Additional predictions...
+  ],
+  "status": "OK"
+}
+```
+
+* Error Response: Establishments not found
+
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Response Body:
+    ```json
+    {
+    "message": "No establishments found",
     "statusCode": 404
     }
     ```
