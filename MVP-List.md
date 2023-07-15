@@ -1,6 +1,7 @@
 ## Workshops
 * Users can create a workshop
 * Users can look at a workshop
+* A moderator can edit the image on a workshop
 * Only a moderator can delete a workshop
 
 ## Reviews
