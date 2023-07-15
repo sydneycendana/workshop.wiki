@@ -28,6 +28,7 @@
 * When users want to search nearby locations, their input will be converted to latitude and longitude and used against the lat and lng attributes in a workshop
 
 ## AWS S3
+* The workshop preview image will be uploaded to AWS S3
 * Review images will be uploaded to AWS S3
 
 
